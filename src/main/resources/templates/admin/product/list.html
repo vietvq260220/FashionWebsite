@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sản phẩm</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<th:block th:replace="layout/admin-layout :: layout">
+    <th:block th:fragment="pageContent">
+        <div class="container mt-4">
+            <!-- Modal Add/Edit -->
+            <div class="modal fade" id="productModal" tabindex="-1">
+                <div class="modal-dialog modal-xl">
+                    <div class="modal-content">
+                        <form id="productForm">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="productModalLabel">Thêm sản phẩm</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <input type="hidden" id="productId"/>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <table class="table table-bordered">
+                                            <tbody>
+                                            <tr>
+                                                <td><label class="form-label">Tên</label></td>
+                                                <td><input type="text" id="productName" class="form-control" required></td>
+                                            </tr>
+                                            <tr>
+                                                <td><label class="form-label">Ảnh</label></td>
+                                                <td>
+                                                    <div id="productImagesList"></div>
+                                                    <button type="button" class="btn btn-sm btn-outline-primary mt-2"
+                                                            onclick="addImageInput()">Thêm ảnh
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><label class="form-label">Mô tả</label></td>
+                                                <td><textarea id="productDescription" class="form-control"></textarea></td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <table class="table table-bordered">
+                                            <tbody>
+                                            <tr>
+                                                <td><label class="form-label">Giá</label></td>
+                                                <td><input type="number" id="productPrice" class="form-control" step="0.01" required></td>
+                                            </tr>
+                                            <tr>
+                                                <td><label class="form-label">Size & Số lượng</label></td>
+                                                <td>
+                                                    <div id="productSizesList"></div>
+                                                    <button type="button" class="btn btn-sm btn-outline-primary mt-2"
+                                                            onclick="addSizeStockInput()">Thêm size
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><label class="form-label">Danh mục</label></td>
+                                                <td>
+                                                    <select id="productCategory" class="form-select" required>
+                                                        <option value="">--Chọn--</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-primary" type="submit">Lưu</button>
+                                <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Huỷ</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thêm & Tìm kiếm -->
+            <div class="d-flex justify-content-between align-items-center my-3">
+                <button class="btn btn-success" onclick="openAddProduct()">Thêm sản phẩm</button>
+                <input type="text" id="searchInput" class="form-control w-25" placeholder="Tìm kiếm..."
+                       oninput="filterProducts()">
+            </div>
+
+            <!-- Bảng danh sách -->
+            <table class="table table-bordered" id="productTable">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Ảnh</th>
+                    <th>Tên</th>
+                    <th>Giá</th>
+                    <th>Hiện có</th>
+                    <th>Danh mục</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </th:block>
+</th:block>
+
+<!-- Toast -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+    <div id="toastSuccess" class="toast align-items-center text-white bg-success border-0">
+        <div class="d-flex">
+            <div class="toast-body" id="toastMessage">Thành công!</div>
+            <button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const productApi = '/api/products';
+    const categoryApi = '/api/categories';
+    let allProducts = [], allCategories = [];
+
+    function showToast(msg = 'Success!') {
+        document.getElementById('toastMessage').textContent = msg;
+        new bootstrap.Toast(document.getElementById('toastSuccess')).show();
+    }
+
+    // ---------------- Ảnh ----------------
+    function renderImageInputs(images = []) {
+        const container = document.getElementById('productImagesList');
+        container.innerHTML = '';
+        images.forEach((img) => {
+            const div = document.createElement('div');
+            div.className = 'input-group mb-1';
+            div.innerHTML = `
+        <input type="text" class="form-control product-image-input" value="${img}" placeholder="Link ảnh" oninput="checkDuplicateImages()" />
+        <button type="button" class="btn btn-outline-danger" onclick="removeImageInput(this)">Xoá</button>
+      `;
+            container.appendChild(div);
+        });
+    }
+
+    function addImageInput() {
+        const container = document.getElementById('productImagesList');
+        const div = document.createElement('div');
+        div.className = 'input-group mb-1';
+        div.innerHTML = `
+      <input type="text" class="form-control product-image-input" placeholder="Link ảnh" oninput="checkDuplicateImages()" />
+      <button type="button" class="btn btn-outline-danger" onclick="removeImageInput(this)">Xoá</button>
+    `;
+        container.appendChild(div);
+    }
+
+    function removeImageInput(btn) {
+        btn.parentElement.remove();
+        checkDuplicateImages();
+    }
+
+    function checkDuplicateImages() {
+        const inputs = Array.from(document.querySelectorAll('.product-image-input'));
+        const values = inputs.map(i => i.value.trim()).filter(v => v);
+        inputs.forEach(input => input.classList.remove('is-invalid'));
+        let hasDuplicate = false;
+        values.forEach((val, idx) => {
+            if (val && values.indexOf(val) !== idx) {
+                inputs[idx].classList.add('is-invalid');
+                hasDuplicate = true;
+            }
+        });
+        return !hasDuplicate;
+    }
+
+    // ---------------- Size & Stock ----------------
+    function addSizeStockInput(size = '', stock = '', id = '') {
+        const container = document.getElementById('productSizesList');
+        const div = document.createElement('div');
+        div.className = 'input-group mb-1';
+        if (id) div.setAttribute('data-id', id);
+        div.innerHTML = `
+      <input type="text" class="form-control size-input" placeholder="Size" value="${size}" required>
+      <input type="number" class="form-control stock-input" placeholder="Số lượng" value="${stock}" min="0" required>
+      <button type="button" class="btn btn-outline-danger" onclick="removeSizeStockInput(this)">Xoá</button>
+    `;
+        container.appendChild(div);
+    }
+
+    function removeSizeStockInput(btn) {
+        btn.parentElement.remove();
+    }
+
+    function renderSizeStockInputs(sizes = []) {
+        const container = document.getElementById('productSizesList');
+        container.innerHTML = '';
+        sizes.forEach(item => {
+            addSizeStockInput(item.size, item.stock, item.productSizeID);
+        });
+    }
+
+    // ---------------- Khởi tạo ----------------
+    document.addEventListener('DOMContentLoaded', () => {
+        fetch(categoryApi)
+            .then(r => r.json())
+            .then(cats => {
+                allCategories = cats;
+                const sel = document.getElementById('productCategory');
+                cats.forEach(c => sel.innerHTML += `<option value="${c.categoryID}">${c.name}</option>`);
+            });
+
+        loadProducts();
+
+        // Submit form
+        document.getElementById('productForm').addEventListener('submit', e => {
+            e.preventDefault();
+
+            // Ảnh
+            const imageInputs = Array.from(document.querySelectorAll('.product-image-input'));
+            const images = imageInputs.map(i => i.value.trim()).filter(v => v);
+            const uniqueImages = [...new Set(images)];
+            if (images.length !== uniqueImages.length) {
+                alert('Các link ảnh không được trùng nhau!');
+                return;
+            }
+
+            // Size
+            const productSizes = Array.from(document.querySelectorAll('#productSizesList .input-group')).map(group => ({
+                productSizeID: group.getAttribute('data-id') || undefined,
+                size: group.querySelector('.size-input').value.trim(),
+                stock: Number(group.querySelector('.stock-input').value)
+            }));
+
+            for (const item of productSizes) {
+                if (!item.size) {
+                    alert('Vui lòng nhập đầy đủ thông tin size.');
+                    return;
+                }
+                if (isNaN(item.stock) || item.stock < 0) {
+                    alert('Số lượng phải là số không âm.');
+                    return;
+                }
+            }
+
+            const id = +document.getElementById('productId').value;
+            const categoryIDValue = document.getElementById('productCategory').value;
+            if (!categoryIDValue) {
+                alert('Vui lòng chọn danh mục.');
+                return;
+            }
+
+            const payload = {
+                productID: id || undefined,
+                name: document.getElementById('productName').value.trim(),
+                description: document.getElementById('productDescription').value.trim(),
+                price: +document.getElementById('productPrice').value,
+                categoryID: +categoryIDValue,
+                productImages: uniqueImages.map(url => ({imageUrl: url})),
+                productSizes
+            };
+
+            if (uniqueImages.length > 0) payload.image = uniqueImages[0];
+
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `/api/products/${id}` : '/api/products';
+
+            fetch(url, {
+                method,
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            })
+                .then(async r => {
+                    if (!r.ok) {
+                        let errMsg = 'Lỗi khi lưu sản phẩm';
+                        try {
+                            const errData = await r.json();
+                            if (errData.message) errMsg = errData.message;
+                        } catch {
+                        }
+                        throw new Error(errMsg);
+                    }
+                    return r.json();
+                })
+                .then(() => {
+                    bootstrap.Modal.getInstance(document.getElementById('productModal')).hide();
+                    showToast(id ? 'Cập nhật thành công!' : 'Thêm thành công!');
+                    loadProducts();
+                })
+                .catch(e => alert(e.message));
+        });
+    });
+
+    // ---------------- Load & Render ----------------
+    function loadProducts() {
+        fetch(productApi)
+            .then(r => r.json())
+            .then(data => {
+                allProducts = data;
+                renderProducts(data);
+            });
+    }
+
+    function renderProducts(list) {
+        const tbody = document.querySelector('#productTable tbody');
+        tbody.innerHTML = list.length ? list.map((p, i) => {
+            // Ảnh
+            let imgs = [];
+            if (p.image) imgs.push(p.image);
+            if (Array.isArray(p.productImages)) {
+                p.productImages.forEach(img => {
+                    if (img.imageUrl) imgs.push(img.imageUrl);
+                });
+            }
+            imgs = [...new Set(imgs)]; // lọc trùng
+
+            let imgTags = imgs.map(imgSrc => {
+                let imgPath = (imgSrc && (imgSrc.startsWith('img/') || imgSrc.startsWith('/')))
+                    ? ('/' + imgSrc.replace(/^\//, ''))
+                    : ('/img/product/' + imgSrc);
+                return `<img src="${imgPath}" alt="${p.name}" style="width:60px;height:auto;margin-right:4px;">`;
+            }).join('');
+
+            // Tính tổng số lượng size
+            let totalStock = 0;
+            if (Array.isArray(p.productSizes) && p.productSizes.length > 0) {
+                totalStock = p.productSizes.reduce((sum, s) => sum + (Number(s.stock) || 0), 0);
+            }
+            let sizeStockDetails = `${totalStock} sản phẩm`;
+
+            return `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${imgTags}</td>
+        <td>${p.name}</td>
+        <td>${p.price}</td>
+        <td>${sizeStockDetails}</td>
+        <td>${p.categoryName || ''}</td>
+        <td>
+          <button class="btn btn-warning btn-sm" onclick="openEdit(${p.productID})">Sửa</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.productID})">Xoá</button>
+        </td>
+      </tr>
+    `;
+        }).join('') : '<tr><td colspan="7" class="text-center">Không có</td></tr>';
+    }
+
+
+    function filterProducts() {
+        const kw = document.getElementById('searchInput').value.toLowerCase();
+        renderProducts(allProducts.filter(p => p.name.toLowerCase().includes(kw)));
+    }
+
+    // ---------------- Modal xử lý ----------------
+    function openAddProduct() {
+        document.getElementById('productModalLabel').textContent = 'Thêm sản phẩm';
+        document.getElementById('productId').value = '';
+        document.getElementById('productName').value = '';
+        document.getElementById('productDescription').value = '';
+        document.getElementById('productPrice').value = '';
+        document.getElementById('productCategory').value = '';
+        renderImageInputs([]);
+        renderSizeStockInputs([]);
+        new bootstrap.Modal(document.getElementById('productModal')).show();
+    }
+
+    function openEdit(id) {
+        fetch(`${productApi}/${id}`)
+            .then(r => r.json())
+            .then(p => {
+                document.getElementById('productModalLabel').textContent = 'Cập nhật sản phẩm';
+                document.getElementById('productId').value = p.productID;
+                document.getElementById('productName').value = p.name;
+                document.getElementById('productDescription').value = p.description;
+                document.getElementById('productPrice').value = p.price;
+                document.getElementById('productCategory').value = p.categoryID || '';
+
+                let imgs = [];
+                if (p.image) imgs.push(p.image);
+                if (Array.isArray(p.productImages)) {
+                    p.productImages.forEach(img => {
+                        if (img.imageUrl) imgs.push(img.imageUrl);
+                    });
+                }
+                imgs = [...new Set(imgs)];
+                renderImageInputs(imgs);
+
+                renderSizeStockInputs(p.productSizes || []);
+                new bootstrap.Modal(document.getElementById('productModal')).show();
+            })
+            .catch(() => alert('Không thể lấy dữ liệu sản phẩm'));
+    }
+
+    function deleteProduct(id) {
+        if (confirm('Bạn chắc chắn muốn xoá?')) {
+            fetch(`${productApi}/${id}`, {method: 'DELETE'})
+                .then(r => {
+                    if (!r.ok) throw new Error('Xoá thất bại');
+                    showToast('Xoá thành công!');
+                    loadProducts();
+                })
+                .catch(e => alert(e.message));
+        }
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

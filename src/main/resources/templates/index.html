@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zxx" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="description" content="Male_Fashion Template">
+	<meta name="keywords" content="Male_Fashion, unica, creative, html">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<title>Male-Fashion | Template</title>
+
+	<!-- Google Font -->
+	<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap"
+		rel="stylesheet">
+
+	<!-- Css Styles -->
+	<link rel="stylesheet" href="/css/bootstrap.min.css" type="text/css">
+	<link rel="stylesheet" href="/css/font-awesome.min.css" type="text/css">
+	<link rel="stylesheet" href="/css/elegant-icons.css" type="text/css">
+	<link rel="stylesheet" href="/css/magnific-popup.css" type="text/css">
+	<link rel="stylesheet" href="/css/nice-select.css" type="text/css">
+	<link rel="stylesheet" href="/css/owl.carousel.min.css" type="text/css">
+	<link rel="stylesheet" href="/css/slicknav.min.css" type="text/css">
+	<link rel="stylesheet" href="/css/style.css" type="text/css">
+
+	<style>
+
+		.product__item {
+			opacity: 0;
+			transform: translateY(20px);
+			transition: all 0.4s ease-in-out;
+		}
+		.product__item.show {
+			opacity: 1;
+			transform: translateY(0);
+		}
+
+
+		/* Sticky Header */
+		.header {
+			position: sticky;
+			top: 0;
+			width: 100%;
+			z-index: 1000; /* để nổi lên trên các phần tử khác */
+			background: #fff; /* giữ nền trắng để không bị trong suốt */
+			box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* tạo bóng mờ nhẹ khi cuộn */
+		}
+
+		/* Thêm khoảng cách phía trên bộ lọc sản phẩm để tách khỏi banner */
+		.filter__controls {
+			margin-top: 32px;
+		}
+
+		/* Giảm khoảng cách giữa sản phẩm và tin mới nhất */
+		.product.spad {
+			padding-bottom: 30px;
+		}
+		.latest.spad {
+			padding-top: 30px;
+		}
+
+
+		/* Mega menu 2 cột cho header */
+    .header__menu ul li .dropdown.mega-menu{
+        width: 520px;
+        padding: 20px 24px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        background: #111; /* hoặc màu nền phù hợp */
+    }
+    .header__menu ul li .dropdown.mega-menu > li.col{
+        padding: 0;
+        list-style: none;
+    }
+    .header__menu ul li .dropdown.mega-menu .title{
+        display: block;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 10px;
+        pointer-events: none;
+    }
+    .header__menu ul li .dropdown.mega-menu > li.col ul{
+        margin: 0; padding: 0; list-style: none;
+    }
+    .header__menu ul li .dropdown.mega-menu > li.col ul li a{
+        display: block;
+        padding: 6px 0;
+        color: #fff;
+    }
+    @media (max-width: 991px){
+        .header__menu ul li .dropdown.mega-menu{
+            width: auto;
+            grid-template-columns: 1fr;
+        }
+    }
+
+
+		/* Product name link styling */
+		.product__item__text h6 a {
+			color: #111111;
+			text-decoration: none;
+			transition: color 0.3s ease;
+		}
+
+		.product__item__text h6 a:hover {
+			color: #ca1515;
+			text-decoration: none;
+		}
+
+		.product__item__text h6 a:focus {
+			outline: none;
+			color: #ca1515;
+		}
+	</style>
+</head>
+
+<body>
+	<!-- Page Preloder -->
+	<div id="preloder">
+		<div class="loader"></div>
+	</div>
+
+	<!-- Offcanvas Menu Begin -->
+	<div class="offcanvas-menu-overlay"></div>
+	<div class="offcanvas-menu-wrapper">
+		<div class="offcanvas__option">
+			<div class="offcanvas__links">
+				<a href="#">Sign in</a>
+				<a href="#">FAQs</a>
+			</div>
+			<div class="offcanvas__top__hover">
+				<span>Usd <i class="arrow_carrot-down"></i></span>
+				<ul>
+					<li>USD</li>
+					<li>EUR</li>
+					<li>USD</li>
+				</ul>
+			</div>
+		</div>
+		<div class="offcanvas__nav__option">
+			<div class="header__search mobile-search">
+				<input type="text" id="mobile-search-input" placeholder="Tìm kiếm sản phẩm...">
+				<div id="mobile-search-results" class="header-search-results"></div>
+			</div>
+			<a href="#"><img src="img/icon/heart.png" alt=""></a>
+			<a href="#"><img src="img/icon/cart.png" alt=""> <span th:text="${cartItemCount}">0</span></a>
+			<div class="price" th:text="'$' + ${cartTotalPrice}">$0.00</div>
+		</div>
+		<div id="mobile-menu-wrap"></div>
+		<div class="offcanvas__text">
+			<p>Free shipping, 30-day return or refund guarantee.</p>
+		</div>
+	</div>
+	<!-- Offcanvas Menu End -->
+
+	<!-- header.html -->
+	<header class="header">
+		<div class="header__top">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-6 col-md-7">
+						<div class="header__top__left">
+							<p>Miễn phí vận chuyển, đảm bảo hoàn trả trong 30 ngày.</p>
+						</div>
+					</div>
+					<div class="col-lg-6 col-md-5">
+						<div class="header__top__right">
+							<div class="header__top__links">
+                            <span th:if="${session.fullName != null}">
+                                <a href="/account" th:text="${session.greetingMessage + ', ' + session.fullName}">Xin chào, User</a>
+                                <a href="/logout">Đăng xuất</a>
+                            </span>
+								<span th:if="${session.fullName == null}">
+                                <a href="/login">Đăng nhập</a>
+                            </span>
+							</div>
+							<div class="header__top__hover">
+								<span>VNĐ </span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-3 col-md-3">
+					<div class="header__logo">
+						<a href="/"><img src="img/logo.png" alt=""></a>
+					</div>
+				</div>
+				<div class="col-lg-6 col-md-6">
+					<nav class="header__menu mobile-menu">
+						<ul>
+							<li><a href="/home">Trang chủ</a></li>
+							<li class=""><a href="/shop">Cửa hàng</a></li>
+							<li class="has-mega">
+								<a href="#">Danh mục</a>
+								<ul class="dropdown mega-menu" id="mega-root">
+									<li class="col">
+										<span class="title">Áo</span>
+										<ul id="mega-ao"></ul>
+									</li>
+									<li class="col">
+										<span class="title">Quần</span>
+										<ul id="mega-quan"></ul>
+									</li>
+								</ul>
+							</li>
+							<li><a href="/blog">Blog</a></li>
+							<li><a href="/contact">Liên hệ</a></li>
+						</ul>
+					</nav>
+				</div>
+				<div class="col-lg-3 col-md-3">
+					<div class="header__nav__option">
+						<a href="#" class="search-switch"><img src="img/icon/search.png" alt=""></a>
+						<a href="/cart" style="color:black;">GIỎ HÀNG</a>
+
+						<a href="/cart"><img src="img/icon/cart.png" alt=""> <span>0</span></a>
+
+					</div>
+				</div>
+			</div>
+			<div class="canvas__open"><i class="fa fa-bars"></i></div>
+		</div>
+	</header>
+	<!-- Header Section End -->
+
+
+	<!-- Hero Section Begin -->
+	<section class="hero">
+		<div class="hero__slider owl-carousel">
+			<div class="hero__items set-bg" data-setbg="img/hero/hero-1.jpg">
+				<div class="container">
+					<div class="row">
+						<div class="col-xl-5 col-lg-7 col-md-8">
+							<div class="hero__text">
+								<h6>Bộ sưu tập Thu Đông</h6>
+								<h2>Bộ sưu tập Thu - Đông 2025</h2>
+								<p>Thời trang nam cao cấp, thiết kế hiện đại, chất lượng vượt trội. Được sản xuất với cam kết về chất lượng và sự tinh tế.</p>
+								<a href="/shop" class="primary-btn">Mua ngay <span class="arrow_right"></span></a>
+								<div class="hero__social">
+									<a href="#"><i class="fa fa-facebook"></i></a>
+									<a href="#"><i class="fa fa-twitter"></i></a>
+									<a href="#"><i class="fa fa-pinterest"></i></a>
+									<a href="#"><i class="fa fa-instagram"></i></a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="hero__items set-bg" data-setbg="img/hero/hero-2.jpg">
+				<div class="container">
+					<div class="row">
+						<div class="col-xl-5 col-lg-7 col-md-8">
+							<div class="hero__text">
+								<h6>Bộ sưu tập Thu Đông</h6>
+								<h2>Bộ sưu tập Thu - Đông 2025</h2>
+								<p>Thời trang nam cao cấp, thiết kế hiện đại, chất lượng vượt trội. Được sản xuất với cam kết về chất lượng và sự tinh tế.</p>
+								<a href="/shop" class="primary-btn">Mua ngay <span class="arrow_right"></span></a>
+								<div class="hero__social">
+									<a href="#"><i class="fa fa-facebook"></i></a>
+									<a href="#"><i class="fa fa-twitter"></i></a>
+									<a href="#"><i class="fa fa-pinterest"></i></a>
+									<a href="#"><i class="fa fa-instagram"></i></a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- Hero Section End -->
+
+
+	<!-- Product Section Begin -->
+	<section class="product spad">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12">
+					<ul class="filter__controls">
+						<li class="active" data-filter="*" data-category-id="">Tất Cả</li>
+						<li data-filter=".best-sellers" data-category-id="9">Sản phẩm mới</li>
+						<li data-filter=".new-arrivals" data-category-id="11">Công Sở</li>
+						<li data-filter=".hot-sales" data-category-id="10">Thể Thao</li>
+					</ul>
+
+				</div>
+			</div>
+			<div id="product-container" class="row product__filter">
+				<!-- Best Sellers Products -->
+				<div th:each="product : ${bestSellers}" class="col-lg-3 col-md-6 col-sm-6 mix best-sellers">
+					<div class="product__item">
+						<div class="product__item__pic set-bg"
+							th:data-setbg="${#strings.startsWith(product.imageUrl, 'http') || #strings.startsWith(product.imageUrl, '/') || #strings.startsWith(product.imageUrl, 'img/') ? product.imageUrl : '/img/product/' + product.imageUrl}"
+							style="position:relative;">
+						</div>
+						<h6>
+							<a th:href="@{'/product/' + ${product.productID}}" th:text="${product.name}"
+								style="color:#e53637;font-weight:bold;text-decoration:none;">Product Name</a>
+						</h6>
+						<div class="product__item__text">
+							<h5 th:text="${#numbers.formatInteger(product.price, 0, 'POINT')} + ' ₫'"></h5>
+						</div>
+					</div>
+				</div>
+
+				<!-- New Arrivals Products -->
+				<div th:each="product : ${newArrivals}" class="col-lg-3 col-md-6 col-sm-6 mix new-arrivals">
+					<div class="product__item">
+						<div class="product__item__pic set-bg"
+							th:data-setbg="${#strings.startsWith(product.imageUrl, 'http') || #strings.startsWith(product.imageUrl, '/') || #strings.startsWith(product.imageUrl, 'img/') ? product.imageUrl : '/img/product/' + product.imageUrl}"
+							style="position:relative;">
+						</div>
+						<h6>
+							<a th:href="@{'/product/' + ${product.productID}}" th:text="${product.name}"
+								style="color:#e53637;font-weight:bold;text-decoration:none;">Product Name</a>
+						</h6>
+						<div class="product__item__text">
+							<h5 th:text="${#numbers.formatInteger(product.price, 0, 'POINT')} + ' ₫'"></h5>
+						</div>
+					</div>
+				</div>
+
+				<!-- Hot Sales Products -->
+				<div th:each="product : ${hotSales}" class="col-lg-3 col-md-6 col-sm-6 mix hot-sales">
+					<div class="product__item sale">
+						<div class="product__item__pic set-bg"
+							th:data-setbg="${#strings.startsWith(product.imageUrl, 'http') || #strings.startsWith(product.imageUrl, '/') || #strings.startsWith(product.imageUrl, 'img/') ? product.imageUrl : '/img/product/' + product.imageUrl}"
+							style="position:relative;">
+							<span class="label">Sale</span>
+						</div>
+						<h6>
+							<a th:href="@{'/product/' + ${product.productID}}" th:text="${product.name}"
+								style="color:#e53637;font-weight:bold;text-decoration:none;">Product Name</a>
+						</h6>
+						<div class="product__item__text">
+							<h5 th:text="${#numbers.formatInteger(product.price, 0, 'POINT')} + ' ₫'"></h5>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- Product Section End -->
+
+
+
+	<!-- Latest Blog Section Begin -->
+	<section class="latest spad">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12">
+					<div class="section-title">
+						<span>TIN MỚI NHẤT<span>
+						<h2>TIN THỜI TRANG</h2>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				   <div class="col-lg-4 col-md-6 col-sm-6">
+					   <div class="blog__item">
+						   <div class="blog__item__pic set-bg" data-setbg="img/blog/blog-1.jpg"></div>
+						   <div class="blog__item__text">
+							   <span><img src="img/icon/calendar.png" alt=""> 20 tháng 7 2025</span>
+							   <h5>Xu hướng thời trang 2025</h5>
+							   <a href="#">Đọc thêm</a>
+						   </div>
+					   </div>
+				   </div>
+				   <div class="col-lg-4 col-md-6 col-sm-6">
+					   <div class="blog__item">
+						   <div class="blog__item__pic set-bg" data-setbg="img/blog/blog-2.jpg"></div>
+						   <div class="blog__item__text">
+							   <span><img src="img/icon/calendar.png" alt=""> 19 tháng 7 2025</span>
+							   <h5>Thời trang đường phố 2025</h5>
+							   <a href="#">Đọc thêm</a>
+						   </div>
+					   </div>
+				   </div>
+				   <div class="col-lg-4 col-md-6 col-sm-6">
+					   <div class="blog__item">
+						   <div class="blog__item__pic set-bg" data-setbg="img/blog/blog-3.jpg"></div>
+						   <div class="blog__item__text">
+							   <span><img src="img/icon/calendar.png" alt=""> 10 tháng 7 2025</span>
+							   <h5>Sự phát triển của thời trang bền vững</h5>
+							   <a href="#">Đọc thêm</a>
+						   </div>
+					   </div>
+				   </div>
+			</div>
+		</div>
+	</section>
+	<!-- Latest Blog Section End -->
+
+<!-- footer.html -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="footer__about">
+                    <div class="footer__logo">
+                        <a href="#"><img src="img/footer-logo.png" alt=""></a>
+                    </div>
+                    <p>Khách hàng là trung tâm của mô hình kinh doanh độc đáo của chúng tôi, bao gồm cả thiết kế.</p>
+                    <a href="#"><img src="img/payment.png" alt=""></a>
+                </div>
+            </div>
+            <div class="col-lg-2 offset-lg-1 col-md-3 col-sm-6">
+                <div class="footer__widget">
+                    <h6>Mua sắm</h6>
+                    <ul>
+                        <li><a href="#">Cửa hàng quần áo</a></li>
+                        <li><a href="#">Giày thịnh hành</a></li>
+                        <li><a href="#">Phụ kiện</a></li>
+                        <li><a href="#">Khuyến mãi</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3 col-sm-6">
+                <div class="footer__widget">
+                    <h6>Hỗ trợ</h6>
+                    <ul>
+                        <li><a href="#">Liên hệ</a></li>
+                        <li><a href="#">Phương thức thanh toán</a></li>
+                        <li><a href="#">Giao hàng</a></li>
+                        <li><a href="#">Đổi trả & hoàn tiền</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-3 offset-lg-1 col-md-6 col-sm-6">
+                <div class="footer__widget">
+                    <h6>Nhận tin mới</h6>
+                    <div class="footer__newslatter">
+                        <p>Đăng ký để nhận thông tin về sản phẩm mới, ưu đãi và khuyến mãi!</p>
+                        <form action="#">
+                            <input type="text" placeholder="Email của bạn">
+                            <button type="submit"><span class="icon_mail_alt"></span></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="footer__copyright__text">
+                    <p>Copyright ©
+                        <script>
+                            document.write(new Date().getFullYear());
+                        </script>
+                        All rights reserved | This template is made with <i class="fa fa-heart-o"
+                                                                            aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- Footer Section End -->
+
+
+	<!-- Search Begin -->
+	<div class="search-model">
+		<div class="h-100 d-flex align-items-center justify-content-center">
+			<div class="search-close-switch">+</div>
+			<form class="search-model-form">
+				<input type="text" id="search-input" placeholder="Search products...">
+				<div id="search-suggestions" class="search-suggestions"></div>
+				<div id="search-results" class="search-results"></div>
+			</form>
+		</div>
+	</div>
+	<!-- Search End -->
+
+	<!-- Js Plugins -->
+	<script src="/js/jquery-3.3.1.min.js"></script>
+	<script src="/js/bootstrap.min.js"></script>
+	<script src="/js/jquery.nice-select.min.js"></script>
+	<script src="/js/jquery.nicescroll.min.js"></script>
+	<script src="/js/jquery.magnific-popup.min.js"></script>
+	<script src="/js/jquery.countdown.min.js"></script>
+	<script src="/js/jquery.slicknav.js"></script>
+	<script src="/js/mixitup.min.js"></script>
+	<script src="/js/owl.carousel.min.js"></script>
+	<script src="/js/main.js"></script>
+
+	<script>
+		$(document).ready(function () {
+			const container = $('#product-container');
+
+			function createProductHTML(product) {
+				let imageUrl = product.imageUrl && product.imageUrl !== 'null'
+						? product.imageUrl
+						: '/img/default-product.jpg';
+
+				return `
+            <div class='col-lg-3 col-md-6 col-sm-6 js-product'>
+                <div class='product__item'>
+                    <div class='product__item__pic set-bg'
+                        style="background-image:url('${imageUrl}'); height:300px; background-size:cover; background-position:center;">
+                    </div>
+                    <h6>
+                        <a href="/product/${product.productID}"
+                           style="color:#e53637;font-weight:bold;text-decoration:none;">
+                           ${product.name}
+                        </a>
+                    </h6>
+                    <div class='product__item__text'>
+                        <h5>${Number(product.price).toLocaleString()} ₫</h5>
+                    </div>
+                </div>
+            </div>`;
+			}
+
+			function animateProducts() {
+				$('.product__item').each(function (i) {
+					let el = $(this);
+					setTimeout(function () {
+						el.addClass('show');
+					}, i * 100); // Hiệu ứng delay từng item
+				});
+			}
+
+			function loadProductsByCategory(categoryId) {
+				console.log("Gọi API category:", `/api/products?category=${categoryId}`);
+
+				container.find('.js-product').remove();
+				container.find('.mix').hide();
+
+				container.append(`<div class='col-lg-12 js-product' id="loading"><p>Đang tải sản phẩm...</p></div>`);
+
+				fetch(`/api/products?category=${categoryId}`)
+						.then(res => res.json())
+						.then(products => {
+							$('#loading').remove();
+							container.find('.js-product').remove();
+
+							if (!products || products.length === 0) {
+								container.append(`<div class='col-lg-12 js-product'><p>Không có sản phẩm nào trong danh mục này.</p></div>`);
+								return;
+							}
+
+							let html = '';
+							products.forEach(product => {
+								html += createProductHTML(product);
+							});
+							container.append(html);
+
+							animateProducts(); // Thêm hiệu ứng khi load xong
+						})
+						.catch(err => {
+							console.error("Lỗi khi tải sản phẩm:", err);
+							$('#loading').remove();
+							container.find('.js-product').remove();
+							container.append(`<div class='col-lg-12 js-product'><p>Lỗi tải sản phẩm.</p></div>`);
+						});
+			}
+
+			$('.filter__controls li').on('click', function() {
+				$('.filter__controls li').removeClass('active');
+				$(this).addClass('active');
+
+				const categoryId = $(this).data('category-id');
+
+				if (!categoryId) {
+					container.find('.js-product').remove();
+
+					container.find('.mix').css({
+						'display': 'block',
+						'opacity': '0',
+						'transform': 'translateY(20px)'
+					});
+
+					setTimeout(function () {
+						container.find('.mix').animate({'opacity': '1'}, 300)
+								.css('transform', 'translateY(0)');
+					}, 100);
+
+					return;
+				} else {
+					loadProductsByCategory(categoryId);
+				}
+			});
+
+			// Hiển thị animation khi load trang ban đầu
+			animateProducts();
+		});
+	</script>
+
+<script>
+	// load danh muục mega menu
+	$(document).ready(function () {
+		// Mega menu: chia danh mục theo từ khóa "Áo" / "Quần"
+		fetch("/api/categories")
+				.then(res => res.json())
+				.then(data => {
+					const aoUL   = document.getElementById("mega-ao");
+					const quanUL = document.getElementById("mega-quan");
+					aoUL.innerHTML = "";
+					quanUL.innerHTML = "";
+
+					data.forEach(cat => {
+						const name = (cat.name || "").toLowerCase();
+						const li = document.createElement("li");
+						li.innerHTML = `<a href="/shop?category=${cat.categoryID}">${cat.name}</a>`;
+						// Nếu muốn chuyển trang shop và truyền category
+						li.querySelector("a").addEventListener("click", function (e) {
+							e.preventDefault();
+							window.location.href = `/shop?category=${cat.categoryID}`;
+						});
+						if (name.includes("áo")) {
+							aoUL.appendChild(li);
+						} else if (name.includes("quần") || name.includes("quan")) {
+							quanUL.appendChild(li);
+						}
+					});
+
+					// Ẩn cột rỗng (nếu không có dữ liệu)
+					if (!aoUL.children.length)  aoUL.closest("li.col").style.display = "none";
+					if (!quanUL.children.length) quanUL.closest("li.col").style.display = "none";
+				})
+				.catch(err => console.error("Lỗi load danh mục mega menu:", err));
+	});
+</script>
+
+</body>
+
+</html>

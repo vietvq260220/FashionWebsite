@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Male_Fashion Template">
+    <meta name="keywords" content="Male_Fashion, unica, creative, html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Male-Fashion | Template</title>
+
+
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/account.css" type="text/css">
+
+    <!-- Css Styles -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="css/elegant-icons.css" type="text/css">
+    <link rel="stylesheet" href="css/magnific-popup.css" type="text/css">
+    <link rel="stylesheet" href="css/nice-select.css" type="text/css">
+    <link rel="stylesheet" href="css/owl.carousel.min.css" type="text/css">
+    <link rel="stylesheet" href="css/slicknav.min.css" type="text/css">
+    <link rel="stylesheet" href="css/style.css" type="text/css">
+</head>
+<!-- Modal QR MoMo -->
+
+
+<body>
+<!-- Page Preloder -->
+<div id="preloder">
+    <div class="loader"></div>
+</div>
+
+<!-- Offcanvas Menu Begin -->
+<div class="offcanvas-menu-overlay"></div>
+<div class="offcanvas-menu-wrapper">
+    <div class="offcanvas__option">
+        <div class="offcanvas__links">
+            <a href="#">Sign in</a>
+            <a href="#">FAQs</a>
+        </div>
+        <div class="offcanvas__top__hover">
+            <span>Usd <i class="arrow_carrot-down"></i></span>
+            <ul>
+                <li>USD</li>
+                <li>EUR</li>
+                <li>USD</li>
+            </ul>
+        </div>
+    </div>
+    <div class="offcanvas__nav__option">
+        <a href="#" class="search-switch"><img src="img/icon/search.png" alt=""></a>
+        <a href="#"><img src="img/icon/heart.png" alt=""></a>
+        <a href="#"><img src="img/icon/cart.png" alt=""> <span>0</span></a>
+        <div class="price">$0.00</div>
+    </div>
+    <div id="mobile-menu-wrap"></div>
+    <div class="offcanvas__text">
+        <p>Free shipping, 30-day return or refund guarantee.</p>
+    </div>
+</div>
+<!-- Offcanvas Menu End -->
+
+<!-- header.html -->
+<header class="header">
+    <div class="header__top">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 col-md-7">
+                    <div class="header__top__left">
+                        <p>Miễn phí vận chuyển, đảm bảo hoàn trả trong 30 ngày.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-5">
+                    <div class="header__top__right">
+                        <div class="header__top__links">
+                            <span th:if="${session.fullName != null}">
+                                <a href="/account" th:text="${session.greetingMessage + ', ' + session.fullName}">Xin chào, User</a>
+                                <a href="/logout">Đăng xuất</a>
+                            </span>
+                            <span th:if="${session.fullName == null}">
+                                <a href="/login">Đăng nhập</a>
+                            </span>
+                        </div>
+                        <div class="header__top__hover">
+                            <span>VNĐ </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-3">
+                <div class="header__logo">
+                    <a href="/"><img src="img/logo.png" alt=""></a>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6">
+                <nav class="header__menu mobile-menu">
+                    <ul>
+                        <li><a href="/home">Trang chủ</a></li>
+                        <li class=""><a href="/shop">Cửa hàng</a></li>
+                        <li class="has-mega">
+                            <a href="#">Danh mục</a>
+                            <ul class="dropdown mega-menu" id="mega-root">
+                                <li class="col">
+                                    <span class="title">Áo</span>
+                                    <ul id="mega-ao"></ul>
+                                </li>
+                                <li class="col">
+                                    <span class="title">Quần</span>
+                                    <ul id="mega-quan"></ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li><a href="/blog.html">Blog</a></li>
+                        <li><a href="/contact.html">Liên hệ</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="col-lg-3 col-md-3">
+                <div class="header__nav__option">
+                    <a href="#" class="search-switch"><img src="img/icon/search.png" alt=""></a>
+                    <a href="/cart" style="color:black;">GIỎ HÀNG</a>
+
+                    <a href="/cart"><img src="img/icon/cart.png" alt=""> <span>0</span></a>
+
+                </div>
+            </div>
+        </div>
+        <div class="canvas__open"><i class="fa fa-bars"></i></div>
+    </div>
+</header>
+<!-- Header Section End -->
+
+
+
+<main class="flex-grow-1">
+    <div class="container-fluid">
+        <nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm">
+            <div class="container d-flex justify-content-between align-items-center position-relative">
+
+
+                <!-- Logo + Home cùng bên trái -->
+                <div class="d-flex align-items-center">
+                    <a class="navbar-brand d-flex align-items-center me-3" href="/">
+                        <img src="/img/logo.png" alt="Logo" class="d-inline-block align-text-top me-2">
+                    </a>
+                    <a href="/" class="nav-link home-link text-dark fw-semibold">Trang chủ</a>
+                </div>
+
+                <!-- Tiêu đề ở giữa tuyệt đối -->
+                <div class="position-absolute top-50 start-50 translate-middle">
+                    <span class="fw-bold fs-5 text-dark">Tài khoản</span>
+                </div>
+
+                <div>
+                    <a href="/logout" class="nav-link home-link text-dark fw-semibold d-flex align-items-center">
+                        <i class="bi bi-box-arrow-right me-1"></i> Đăng xuất
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <!-- Big TABS -->
+    <div class="container mt-4">
+        <div class="row gx-0">
+            <!-- Tab Lớn (Vertical Nav) -->
+            <div class="col-md-3 pe-2">
+                <div class="nav flex-column nav-pills custom-vertical-tab" id="v-pills-tab" role="tablist"
+                     aria-orientation="vertical">
+                    <button class="nav-link active" id="v-pills-security-tab" data-bs-toggle="pill"
+                            data-bs-target="#v-pills-security" type="button" role="tab">Bảo mật</button>
+                    <button class="nav-link" id="v-pills-order-tab" data-bs-toggle="pill"
+                            data-bs-target="#v-pills-order" type="button" role="tab">Đơn hàng</button>
+
+                </div>
+            </div>
+
+            <!-- Nội dung tab lớn -->
+            <div class="col-md-6 ps-2">
+                <div class="tab-content" id="v-pills-tabContent">
+                    <!-- SECURITY -->
+                    <div class="tab-pane fade show active" id="v-pills-security" role="tabpanel">
+                        <!-- Tabs nhỏ bên trong  -->
+                        <ul class="nav custom-underline-nav" id="myTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="account-tab" data-bs-toggle="tab"
+                                        data-bs-target="#account-tab-pane" type="button" role="tab"
+                                        aria-controls="account-tab-pane" aria-selected="true">Tài khoản</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="password-tab" data-bs-toggle="tab"
+                                        data-bs-target="#password-tab-pane" type="button" role="tab"
+                                        aria-controls="password-tab-pane" aria-selected="false">Mật khẩu</button>
+                            </li>
+
+
+                        </ul>
+
+                        <div class="tab-content" id="myTabContent" style="min-height: 600px;">
+                            <div class="tab-pane fade show active" id="account-tab-pane" role="tabpanel"
+                                 aria-labelledby="account-tab" tabindex="0">
+                                <!-- Nội dung Account Details ở đây -->
+                                <div class="w-75 mt-4">
+                                    <form id="accountForm" th:action="@{/account}" th:object="${user}"
+                                          method="post">
+
+
+
+                                        <div class="mb-3">
+                                            <label for="userId" class="form-label">ID</label>
+                                            <input type="text" class="form-control" id="userId" th:value="*{userId}"
+                                                   disabled>
+                                            <input type="hidden" th:field="*{userId}" />
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="name" class="form-label">Tên</label>
+                                            <input type="text" class="form-control" id="name" th:field="*{name}">
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="email" class="form-label">Email</label>
+                                            <input type="email" class="form-control" id="email" th:field="*{email}"
+                                                   disabled>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="phone" class="form-label">Số điện thoại</label>
+                                            <input type="text" class="form-control" id="phone" th:field="*{phone}">
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="address" class="form-label">Địa chỉ</label>
+                                            <input type="text" class="form-control" id="address"
+                                                   th:field="*{address}">
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="createdAt" class="form-label">Tạo ngày</label>
+                                            <input type="text" class="form-control" id="createdAt"
+                                                   th:value="${user.createdAt}" disabled>
+                                        </div>
+
+                                        <div class="text-center">
+                                            <button type="submit" class="btn btn-danger">Cập nhật</button>
+                                        </div>
+                                    </form>
+                                </div>
+
+                            </div>
+                            <div class="tab-pane fade" id="password-tab-pane" role="tabpanel"
+                                 aria-labelledby="password-tab" tabindex="0">
+                                <!-- Nội dung Password ở đây -->
+                                <div class="w-75 mt-4">
+                                    <form id="passwordForm" th:action="@{/account/change-password}" method="post">
+                                        <div class="mb-3">
+                                            <label for="currentPassword" class="form-label">Mật khẩu cũ</label>
+                                            <div class="input-group">
+                                                <input type="password" class="form-control" id="currentPassword"
+                                                       name="currentPassword" required>
+                                                <button type="button"
+                                                        class="btn btn-outline-secondary toggle-password"
+                                                        data-target="currentPassword"><i class="bi bi-eye"></i></button>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="newPassword" class="form-label">Mật khẩu mới</label>
+                                            <div class="input-group">
+                                                <input type="password" class="form-control" id="newPassword"
+                                                       name="newPassword" required>
+                                                <button type="button"
+                                                        class="btn btn-outline-secondary toggle-password"
+                                                        data-target="newPassword"><i class="bi bi-eye"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="confirmPassword" class="form-label">Xác nhận lại mật
+                                                khẩu</label>
+                                            <div class="input-group">
+                                                <input type="password" class="form-control" id="confirmPassword"
+                                                       name="confirmPassword" required>
+                                                <button type="button"
+                                                        class="btn btn-outline-secondary toggle-password"
+                                                        data-target="confirmPassword"><i class="bi bi-eye"></i></button>
+                                            </div>
+                                            <div id="passwordError" class="text-danger mt-1" style="display: none;">
+                                                Mật khẩu không khớp
+                                            </div>
+                                        </div>
+                                        <div class="text-center">
+                                            <button type="submit" class="btn btn-danger">Đổi mật khẩu</button>
+                                        </div>
+                                    </form>
+                                </div>
+
+                            </div>
+
+
+
+
+                        </div>
+                    </div>
+
+                    <!-- ORDER -->
+                    <div class="tab-pane fade" id="v-pills-order" role="tabpanel">
+                        <ul class="nav custom-underline-nav mt-3" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="all-tab" data-bs-toggle="tab"
+                                        data-bs-target="#all-pane" type="button" role="tab">Tất cả</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="delivering-tab" data-bs-toggle="tab"
+                                        data-bs-target="#delivering-pane" type="button" role="tab">Đơn đang
+                                    giao</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="completed-tab" data-bs-toggle="tab"
+                                        data-bs-target="#completed-pane" type="button" role="tab">Đơn hoàn
+                                    thành</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="canceled-tab" data-bs-toggle="tab"
+                                        data-bs-target="#canceled-pane" type="button" role="tab">Đơn hủy</button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content mt-3" style="min-height: 600px;">
+
+                            <!-- Tab All -->
+                            <div class="tab-pane fade show active" id="all-pane" role="tabpanel">
+                                <!-- ✅ Nếu KHÔNG có đơn hàng -->
+                                <div th:if="${#lists.isEmpty(allOrders)}" class="text-center text-muted mt-5">
+                                    <i class="bi bi-bag-x" style="font-size: 2rem;"></i>
+                                    <p class="mt-2">Không có đơn hàng nào.</p>
+                                </div>
+
+                                <!-- ✅ Nếu CÓ đơn hàng -->
+                                <div th:each="order : ${allOrders}" class="card shadow-sm mb-3">
+                                    <div class="card-body">
+                                        <!-- Tiêu đề đơn hàng -->
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h6 class="mb-3">Đơn #[[${order.orderId}]]</h6>
+                                            <span class="badge"
+                                                  th:classappend="${order.badgeColor}">[[${order.status}]]</span>
+                                        </div>
+
+                                        <!-- Thân card -->
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <!-- Bên trái: ảnh + thông tin sản phẩm -->
+                                            <div class="d-flex">
+                                                <div
+                                                        style="width: 80px; height: 80px; overflow: hidden; border: 1px solid #ddd; border-radius: 4px;">
+                                                    <img th:src="@{${order.imageUrl}}" alt="Product"
+                                                         class="img-fluid" />
+                                                </div>
+                                                <div class="ms-3">
+                                                    <p class="mb-1 fw-semibold">[[${order.productName}]]</p>
+                                                    <p class="mb-1 text-muted">Số lượng: [[${order.quantity}]]</p>
+                                                    <p class="mb-1 text-muted">Kích cỡ: [[${order.size}]]</p>
+                                                </div>
+                                            </div>
+
+                                            <!-- Bên phải: đơn giá và tổng -->
+                                            <div
+                                                    class="text-end d-flex flex-column justify-content-center align-items-end">
+                                                <p class="mb-1 text-muted">Đơn giá: [[${order.price}]] VND</p>
+                                                <p class="mb-0 fw-bold text-danger">Tổng: [[${order.totalPrice}]]
+                                                    VND
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <!-- Thông tin thêm -->
+                                        <div class="mt-3">
+                                            <p class="mb-1"><strong>Địa chỉ giao hàng:</strong>
+                                                [[${order.shippingAddress}]]</p>
+                                            <p class="mb-1"><strong>Ghi chú:</strong> [[${order.note}]]</p>
+                                            <p class="mb-0"><strong>Phương thức thanh toán:</strong>
+                                                [[${order.paymentMethodName}]]</p>
+                                        </div>
+
+                                        <!-- Nút hành động theo trạng thái -->
+                                        <div class="mt-3 text-end">
+                                            <button class="btn btn-sm btn-outline-primary"
+                                                    th:if="${order.status == 'Delivering'}">Theo dõi</button>
+
+                                            <div class="d-flex justify-content-end gap-2"
+                                                 th:if="${order.status == 'Completed'}">
+                                                <button class="btn btn-primary btn-review"
+                                                        th:data-order-id="${order.orderId}"
+                                                        th:data-product-id="${order.productId}"
+                                                        th:data-user-id="${user.userId}"
+                                                        th:data-product-name="${order.productName}"
+                                                        th:data-product-img="${order.imageUrl}"
+                                                        th:data-rating="${order.rating}"
+                                                        th:data-comment="${order.comment}"
+                                                        th:data-review-date="${#dates.format(order.reviewDate, 'dd/MM/yyyy')}"
+                                                        th:data-reviewed="${order.reviewed}">
+
+                                                    Đánh giá
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-success">Mua lại</button>
+                                            </div>
+
+                                            <button class="btn btn-sm btn-outline-secondary"
+                                                    th:if="${order.status == 'Canceled'}">Chi tiết</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- Tab Being Delivered -->
+                            <div class="tab-pane fade" id="delivering-pane" role="tabpanel">
+
+
+                                <!-- Hiển thị khi không có đơn -->
+                                <div th:if="${#lists.isEmpty(deliveringOrders)}"
+                                     class="text-center text-muted mt-5">
+                                    <i class="bi bi-truck"></i>
+                                    <p class="mt-2">Không có đơn hàng đang vận chuyển.</p>
+                                </div>
+
+                                <!-- Hiển thị đơn hàng -->
+                                <div th:each="order : ${deliveringOrders}" class="card shadow-sm mb-3">
+                                    <div class="card-body">
+
+                                        <!-- Header -->
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h6 class="mb-3">Đơn #[[${order.orderId}]]</h6>
+                                            <span class="badge"
+                                                  th:classappend="${order.badgeColor}">[[${order.status}]]</span>
+                                        </div>
+
+                                        <!-- Thân card: ảnh + info + giá -->
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <!-- Bên trái: ảnh + thông tin -->
+                                            <div class="d-flex">
+                                                <div
+                                                        style="width: 80px; height: 80px; overflow: hidden; border: 1px solid #ddd; border-radius: 4px;">
+                                                    <img th:src="@{${order.imageUrl}}" alt="Product"
+                                                         class="img-fluid" />
+                                                </div>
+                                                <div class="ms-3">
+                                                    <p class="mb-1 fw-semibold">[[${order.productName}]]</p>
+                                                    <p class="mb-1 text-muted">Số lượng: [[${order.quantity}]]
+                                                    </p>
+                                                    <p class="mb-1 text-muted">Kích cỡ: [[${order.size}]]</p>
+                                                </div>
+                                            </div>
+
+                                            <!-- Bên phải: đơn giá + tổng -->
+                                            <div
+                                                    class="text-end d-flex flex-column justify-content-center align-items-end">
+                                                <p class="mb-1 text-muted">Đơn giá: [[${order.price}]] VND</p>
+                                                <p class="mb-0 fw-bold text-danger">Tổng:
+                                                    [[${order.totalPrice}]] VND</p>
+                                            </div>
+                                        </div>
+
+                                        <!-- Thông tin thêm -->
+                                        <div class="mt-3">
+                                            <p class="mb-1"><strong>Địa chỉ giao hàng:</strong>
+                                                [[${order.shippingAddress}]]</p>
+                                            <p class="mb-1"><strong>Ghi chú:</strong> [[${order.note}]]</p>
+                                            <p class="mb-0"><strong>Phương thức thanh toán:</strong>
+                                                [[${order.paymentMethodName}]]</p>
+                                        </div>
+
+                                        <!-- Nút hành động -->
+                                        <div class="mt-3 text-end">
+                                            <button class="btn btn-sm btn-outline-primary"
+                                                    th:if="${order.status == 'Delivering'}">Theo dõi</button>
+
+                                            <div class="d-flex justify-content-end gap-2"
+                                                 th:if="${order.status == 'Completed'}">
+                                                <button class="btn btn-primary btn-review"
+                                                        th:data-order-id="${order.orderId}"
+                                                        th:data-product-id="${order.productId}"
+                                                        th:data-user-id="${user.userId}"
+                                                        th:data-product-name="${order.productName}"
+                                                        th:data-product-img="${order.imageUrl}"
+                                                        th:data-rating="${order.rating}"
+                                                        th:data-comment="${order.comment}"
+                                                        th:data-review-date="${#dates.format(order.reviewDate, 'dd/MM/yyyy')}"
+                                                        th:data-reviewed="${order.reviewed}">
+
+                                                    Đánh giá
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-success">Mua lại</button>
+                                            </div>
+
+                                            <button class="btn btn-sm btn-outline-secondary"
+                                                    th:if="${order.status == 'Canceled'}">Chi tiết</button>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+
+
+                            <!-- Tab Completed -->
+                            <div class="tab-pane fade" id="completed-pane" role="tabpanel">
+
+                                <!-- Nếu không có đơn -->
+                                <div th:if="${#lists.isEmpty(completedOrders)}" class="text-center text-muted mt-5">
+                                    <i class="bi bi-check-circle"></i>
+                                    <p class="mt-2">Không có đơn hàng đã hoàn thành.</p>
+                                </div>
+
+                                <!-- Nếu có đơn -->
+                                <div th:each="order : ${completedOrders}" class="card shadow-sm mb-3"
+                                     th:attr="data-product-id=${order.productId}, data-user-id=${user.userId}">
+
+                                    <div class="card-body">
+                                        <!-- Header -->
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h6 class="mb-3">Đơn #[[${order.orderId}]]</h6>
+                                            <span class="badge"
+                                                  th:classappend="${order.badgeColor}">[[${order.status}]]</span>
+                                        </div>
+
+                                        <!-- Thân card -->
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <!-- Trái: ảnh + info -->
+                                            <div class="d-flex">
+                                                <div
+                                                        style="width: 80px; height: 80px; overflow: hidden; border: 1px solid #ddd; border-radius: 4px;">
+                                                    <img th:src="@{${order.imageUrl}}" alt="Product"
+                                                         class="img-fluid" />
+                                                </div>
+                                                <div class="ms-3">
+                                                    <p class="mb-1 fw-semibold">[[${order.productName}]]</p>
+                                                    <p class="mb-1 text-muted">Số lượng: [[${order.quantity}]]</p>
+                                                    <p class="mb-1 text-muted">Kích cỡ: [[${order.size}]]</p>
+                                                </div>
+                                            </div>
+
+                                            <!-- Phải: giá -->
+                                            <div
+                                                    class="text-end d-flex flex-column justify-content-center align-items-end">
+                                                <p class="mb-1 text-muted">Đơn giá: [[${order.price}]] VND</p>
+                                                <p class="mb-0 fw-bold text-danger">Tổng: [[${order.totalPrice}]]
+                                                    VND
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <!-- Thông tin thêm -->
+                                        <div class="mt-3">
+                                            <p class="mb-1"><strong>Địa chỉ giao hàng:</strong>
+                                                [[${order.shippingAddress}]]</p>
+                                            <p class="mb-1"><strong>Ghi chú:</strong> [[${order.note}]]</p>
+                                            <p class="mb-0"><strong>Phương thức thanh toán:</strong>
+                                                [[${order.paymentMethodName}]]</p>
+                                        </div>
+
+                                        <!-- Nút hành động -->
+                                        <div class="mt-3 text-end">
+                                            <button class="btn btn-sm btn-outline-primary"
+                                                    th:if="${order.status == 'Delivering'}">Theo dõi</button>
+
+                                            <div class="d-flex justify-content-end gap-2"
+                                                 th:if="${order.status == 'Completed'}">
+                                                <button class="btn btn-primary btn-review"
+                                                        th:data-order-id="${order.orderId}"
+                                                        th:data-product-id="${order.productId}"
+                                                        th:data-user-id="${user.userId}"
+                                                        th:data-product-name="${order.productName}"
+                                                        th:data-product-img="${order.imageUrl}"
+                                                        th:data-rating="${order.rating}"
+                                                        th:data-comment="${order.comment}"
+                                                        th:data-review-date="${#dates.format(order.reviewDate, 'dd/MM/yyyy')}"
+                                                        th:data-reviewed="${order.reviewed}">
+
+                                                    Đánh giá
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-success">Mua lại</button>
+                                            </div>
+
+                                            <button class="btn btn-sm btn-outline-secondary"
+                                                    th:if="${order.status == 'Canceled'}">Chi tiết</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <!-- Tab Canceled -->
+                            <div class="tab-pane fade" id="canceled-pane" role="tabpanel">
+
+                                <!-- Khi không có đơn -->
+                                <div th:if="${#lists.isEmpty(canceledOrders)}" class="text-center text-muted mt-5">
+                                    <i class="bi bi-x-circle"></i>
+                                    <p class="mt-2">Không có đơn hàng bị hủy.</p>
+                                </div>
+
+                                <!-- Khi có đơn -->
+                                <div th:each="order : ${canceledOrders}" class="card shadow-sm mb-3">
+                                    <div class="card-body">
+                                        <!-- Tiêu đề đơn hàng -->
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h6 class="mb-3">Đơn #[[${order.orderId}]]</h6>
+                                            <span class="badge"
+                                                  th:classappend="${order.badgeColor}">[[${order.status}]]</span>
+                                        </div>
+
+                                        <!-- Thân card -->
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <!-- Bên trái: ảnh + thông tin sản phẩm -->
+                                            <div class="d-flex">
+                                                <div
+                                                        style="width: 80px; height: 80px; overflow: hidden; border: 1px solid #ddd; border-radius: 4px;">
+                                                    <img th:src="@{${order.imageUrl}}" alt="Product"
+                                                         class="img-fluid" />
+                                                </div>
+                                                <div class="ms-3">
+                                                    <p class="mb-1 fw-semibold">[[${order.productName}]]</p>
+                                                    <p class="mb-1 text-muted">Số lượng: [[${order.quantity}]]</p>
+                                                    <p class="mb-1 text-muted">Kích cỡ: [[${order.size}]]</p>
+                                                </div>
+                                            </div>
+
+                                            <!-- Bên phải: đơn giá và tổng -->
+                                            <div
+                                                    class="text-end d-flex flex-column justify-content-center align-items-end">
+                                                <p class="mb-1 text-muted">Đơn giá: [[${order.price}]] VND</p>
+                                                <p class="mb-0 fw-bold text-danger">Tổng: [[${order.totalPrice}]]
+                                                    VND
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <!-- Thông tin thêm -->
+                                        <div class="mt-3">
+                                            <p class="mb-1"><strong>Địa chỉ giao hàng:</strong>
+                                                [[${order.shippingAddress}]]</p>
+                                            <p class="mb-1"><strong>Ghi chú:</strong> [[${order.note}]]</p>
+                                            <p class="mb-0"><strong>Phương thức thanh toán:</strong>
+                                                [[${order.paymentMethodName}]]</p>
+                                        </div>
+
+                                        <!-- Nút hành động -->
+                                        <div class="mt-3 text-end">
+                                            <button class="btn btn-sm btn-outline-primary"
+                                                    th:if="${order.status == 'Delivering'}">Theo dõi</button>
+
+                                            <div class="d-flex justify-content-end gap-2"
+                                                 th:if="${order.status == 'Completed'}">
+                                                <button class="btn btn-primary btn-review"
+                                                        th:data-order-id="${order.orderId}"
+                                                        th:data-product-id="${order.productId}"
+                                                        th:data-user-id="${user.userId}"
+                                                        th:data-product-name="${order.productName}"
+                                                        th:data-product-img="${order.imageUrl}"
+                                                        th:data-rating="${order.rating}"
+                                                        th:data-comment="${order.comment}"
+                                                        th:data-review-date="${#dates.format(order.reviewDate, 'dd/MM/yyyy')}"
+                                                        th:data-reviewed="${order.reviewed}">
+
+                                                    Đánh giá
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-success">Mua lại</button>
+                                            </div>
+
+                                            <button class="btn btn-sm btn-outline-secondary"
+                                                    th:if="${order.status == 'Canceled'}">Chi tiết</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+
+
+
+
+
+                </div>
+            </div>
+            <div class="col-md-3 ps-2">
+                <!-- Security Overview -->
+                <div class="card border shadow-sm p-3">
+                    <h5 class="mb-3"><i class="bi bi-shield-lock-fill text-danger"></i> Tổng quan</h5>
+                    <ul class="list-group list-group-flush small">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Số điện thoại:</span>
+                            <span class="badge bg-success">Đã xác minh</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Email</span>
+                            <span th:if="${userVerified}" class="badge bg-success">Đã xác minh</span>
+                            <span th:if="${!userVerified}" class="badge bg-warning text-dark">Chưa xác minh</span>
+
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Tuổi thọ mật khẩu</span>
+                            <span class="badge bg-info text-dark" th:text="${passwordAge} + ' days'">50 ngày</span>
+                        </li>
+
+                    </ul>
+                    <div class="mt-3 text-end">
+                        <div class="mt-3 text-end">
+                            <!-- Chỉ hiển thị khi đã xác minh -->
+                            <a th:if="${userVerified}" href="#"
+                               class="btn btn-outline-secondary btn-sm disabled">Email đã xác minh</a>
+
+                            <!-- Chỉ hiển thị khi chưa xác minh -->
+                            <a th:if="${!userVerified}" href="#" class="btn btn-outline-secondary btn-sm"
+                               data-bs-toggle="modal" data-bs-target="#verifyEmailModal">Xác minh Email</a>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+
+
+
+<!-- Breadcrumb Section Begin -->
+<section class="breadcrumb-option">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb__text">
+                    <h4>Check Out</h4>
+                    <div class="breadcrumb__links">
+                        <a href="./index.html">Home</a>
+                        <a href="./shop.html">Shop</a>
+                        <span>Check Out</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb Section End -->
+
+
+
+
+
+<!-- footer.html -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="footer__about">
+                    <div class="footer__logo">
+                        <a href="#"><img src="img/footer-logo.png" alt=""></a>
+                    </div>
+                    <p>Khách hàng là trung tâm của mô hình kinh doanh độc đáo của chúng tôi, bao gồm cả thiết kế.</p>
+                    <a href="#"><img src="img/payment.png" alt=""></a>
+                </div>
+            </div>
+            <div class="col-lg-2 offset-lg-1 col-md-3 col-sm-6">
+                <div class="footer__widget">
+                    <h6>Mua sắm</h6>
+                    <ul>
+                        <li><a href="#">Cửa hàng quần áo</a></li>
+                        <li><a href="#">Giày thịnh hành</a></li>
+                        <li><a href="#">Phụ kiện</a></li>
+                        <li><a href="#">Khuyến mãi</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3 col-sm-6">
+                <div class="footer__widget">
+                    <h6>Hỗ trợ</h6>
+                    <ul>
+                        <li><a href="#">Liên hệ</a></li>
+                        <li><a href="#">Phương thức thanh toán</a></li>
+                        <li><a href="#">Giao hàng</a></li>
+                        <li><a href="#">Đổi trả & hoàn tiền</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-3 offset-lg-1 col-md-6 col-sm-6">
+                <div class="footer__widget">
+                    <h6>Nhận tin mới</h6>
+                    <div class="footer__newslatter">
+                        <p>Đăng ký để nhận thông tin về sản phẩm mới, ưu đãi và khuyến mãi!</p>
+                        <form action="#">
+                            <input type="text" placeholder="Email của bạn">
+                            <button type="submit"><span class="icon_mail_alt"></span></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="footer__copyright__text">
+                    <p>Copyright ©
+                        <script>
+                            document.write(new Date().getFullYear());
+                        </script>
+                        All rights reserved | This template is made with <i class="fa fa-heart-o"
+                                                                            aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- Footer Section End -->
+
+
+
+
+<!-- Search Begin -->
+<div class="search-model">
+    <div class="h-100 d-flex align-items-center justify-content-center">
+        <div class="search-close-switch">+</div>
+        <form class="search-model-form">
+            <input type="text" id="search-input" placeholder="Search here.....">
+        </form>
+    </div>
+</div>
+<!-- Search End -->
+
+<!-- Js Plugins -->
+<script src="js/jquery-3.3.1.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/jquery.nice-select.min.js"></script>
+<script src="js/jquery.nicescroll.min.js"></script>
+<script src="js/jquery.magnific-popup.min.js"></script>
+<script src="js/jquery.countdown.min.js"></script>
+<script src="js/jquery.slicknav.js"></script>
+<script src="js/mixitup.min.js"></script>
+<script src="js/owl.carousel.min.js"></script>
+<script src="js/main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<!-- Cuối file, đoạn <script> -->
+
+<script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const inputs = document.querySelectorAll('.otp-input');
+
+        inputs.forEach((input, index) => {
+            // Xử lý nhập từng số
+            input.addEventListener('input', (e) => {
+                const value = e.target.value;
+                if (/^\d$/.test(value)) {
+                    if (index < inputs.length - 1) {
+                        inputs[index + 1].focus();
+                    }
+                } else {
+                    e.target.value = ''; // chỉ cho phép số
+                }
+            });
+
+            // Xử lý Backspace
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+
+            // Xử lý Paste
+            input.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pasteData = (e.clipboardData || window.clipboardData).getData('text').trim();
+                if (/^\d{6}$/.test(pasteData)) {
+                    pasteData.split('').forEach((char, i) => {
+                        if (inputs[i]) {
+                            inputs[i].value = char;
+                        }
+                    });
+                    inputs[inputs.length - 1].focus(); // focus ô cuối
+                }
+            });
+        });
+
+        // Gửi OTP khi bấm nút
+        document.getElementById('submitOtpBtn').addEventListener('click', function () {
+            const code = Array.from(inputs).map(i => i.value).join('');
+            if (code.length === 6) {
+                fetch('/account/verify-otp', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                    body: new URLSearchParams({otp: code})
+                })
+                    .then(res => res.text())
+                    .then(msg => {
+                        alert(msg);
+                        location.reload();
+                    })
+                    .catch(err => {
+                        console.error("Lỗi xác minh OTP:", err);
+                        alert("Lỗi hệ thống!");
+                    });
+            } else {
+                alert("Vui lòng nhập đủ 6 số.");
+            }
+        });
+    });
+    // menu danh mục
+    $(document).ready(function () {
+        // Mega menu: chia danh mục theo từ khóa "Áo" / "Quần"
+        fetch("/api/categories")
+            .then(res => res.json())
+            .then(data => {
+                const aoUL   = document.getElementById("mega-ao");
+                const quanUL = document.getElementById("mega-quan");
+                aoUL.innerHTML = "";
+                quanUL.innerHTML = "";
+
+                data.forEach(cat => {
+                    const name = (cat.name || "").toLowerCase();
+                    const li = document.createElement("li");
+                    li.innerHTML = `<a href="/shop?category=${cat.categoryID}">${cat.name}</a>`;
+                    // Nếu muốn chuyển trang shop và truyền category
+                    li.querySelector("a").addEventListener("click", function (e) {
+                        e.preventDefault();
+                        window.location.href = `/shop?category=${cat.categoryID}`;
+                    });
+                    if (name.includes("áo")) {
+                        aoUL.appendChild(li);
+                    } else if (name.includes("quần") || name.includes("quan")) {
+                        quanUL.appendChild(li);
+                    }
+                });
+
+                // Ẩn cột rỗng (nếu không có dữ liệu)
+                if (!aoUL.children.length)  aoUL.closest("li.col").style.display = "none";
+                if (!quanUL.children.length) quanUL.closest("li.col").style.display = "none";
+            })
+            .catch(err => console.error("Lỗi load danh mục mega menu:", err));
+    });
+</script>
+
+
+
+
+</body>
+
+</html>
